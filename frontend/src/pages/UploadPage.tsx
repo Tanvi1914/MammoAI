@@ -99,7 +99,7 @@ const handleAnalyze = async () => {
     formData.append("patient_name", patientName);
     formData.append("patient_dob", patientDob);
 
-    const response = await fetch("http://127.0.0.1:8000/predict", {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/predict`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

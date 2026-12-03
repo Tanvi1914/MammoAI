@@ -31,7 +31,7 @@ export default function ReportsPage() {
       const token = await currentUser.getIdToken();
 
 const res = await fetch(
-  "http://127.0.0.1:8000/reports",
+  `${import.meta.env.VITE_API_URL}/reports`,
   {
     method: "GET",
     headers: {
@@ -68,7 +68,7 @@ const handleExport = async () => {
     const token = await currentUser.getIdToken();
 
     const response = await fetch(
-      "http://127.0.0.1:8000/export",
+      `${import.meta.env.VITE_API_URL}/export`,
       {
         method: "GET",
         headers: {

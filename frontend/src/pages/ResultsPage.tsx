@@ -83,7 +83,7 @@ export default function ResultsPage() {
       const token = await currentUser.getIdToken();
 
       const res = await fetch(
-        `http://127.0.0.1:8000/report/${scan_id}`,
+        `${import.meta.env.VITE_API_URL}/report/${scan_id}`,
         {
           method: "GET",
           headers: {
