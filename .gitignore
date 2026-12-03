@@ -1,0 +1,36 @@
+
+# Python environments
+venv/
+venv_old/
+**/venv/
+**/venv_old/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/serviceAccountKey.json
+**/*service-account*.json
+
+# Datasets
+dataset/
+dataset.zip
+**/dataset/
+
+# Generated files
+backend/uploads/
+backend/exports/
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+backend/breast_cancer_model.keras/
+frontend/WhatsApp Image 2026-08-01 at 1.44.32 PM.jpeg
