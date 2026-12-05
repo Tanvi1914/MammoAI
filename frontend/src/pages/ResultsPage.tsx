@@ -66,59 +66,96 @@ function ConfidenceRing({ value }: { value: number }) {
 
 export default function ResultsPage() {
   const { scan_id } = useParams();
-  console.log("scan_id from URL:", scan_id);
+
   const [report, setReport] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
  
 
-  useEffect(() => {
+useEffect(() => {
   const fetchReport = async () => {
+    if (!scan_id || scan_id === "undefined") {
+      setError("Invalid report ID. Please select a valid report.");
+      setLoading(false);
+      return;
+    }
+
     try {
+      setLoading(true);
+      setError("");
+
       const currentUser = auth.currentUser;
 
       if (!currentUser) {
-        console.error("Please log in first.");
-        return;
+        throw new Error("Please log in to view this report.");
       }
 
       const token = await currentUser.getIdToken();
 
       const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/report/${scan_id}`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+  `${import.meta.env.VITE_API_URL}/report/${scan_id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       if (!res.ok) {
-        throw new Error("Failed to load report");
+        throw new Error(
+          res.status === 404
+            ? "Report not found."
+            : "Failed to load report."
+        );
       }
 
       const data = await res.json();
 
       console.log("Backend response:", data);
-      console.log("Confidence value:", data.confidence);
-      console.log("Confidence type:", typeof data.confidence);
 
-      if (!data.image_url) {
-        console.error("Image URL missing:", data);
+      if (!data || !data.scan_id) {
+        throw new Error("Invalid report data received.");
       }
 
       setReport(data);
 
     } catch (err) {
       console.error("Error loading report:", err);
+      setError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   fetchReport();
 }, [scan_id]);
 
-  if (!report) {
-    return <h2>Loading report...</h2>;
-  }
+  if (loading) {
+  return <h2>Loading report...</h2>;
+}
+
+if (error || !report) {
+  return (
+    <div className="max-w-xl mx-auto mt-16 text-center space-y-4">
+      <h2 className="text-xl font-semibold text-foreground">
+        Unable to Load Report
+      </h2>
+
+      <p className="text-muted-foreground">
+        {error || "This report could not be found."}
+      </p>
+
+      <button
+        onClick={() => window.history.back()}
+        className="px-4 py-2 rounded-lg bg-primary text-primary-foreground"
+      >
+        Go Back
+      </button>
+    </div>
+  );
+}
   
   const feedback =
   report.prediction === "Cancer"
@@ -423,3 +460,7 @@ reader.onloadend = () => {
     </div>
   );
 }
+function setError(arg0: string) {
+  throw new Error("Function not implemented.");
+}
+

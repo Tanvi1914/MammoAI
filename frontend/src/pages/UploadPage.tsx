@@ -107,19 +107,22 @@ const handleAnalyze = async () => {
       body: formData,
     });
 
-    if (!response.ok) {
-      throw new Error("Prediction failed");
-    }
-
     const data = await response.json();
 
-    console.log("Backend response:", data);
+console.log("Backend response:", data);
 
-    navigate(`/results/${data.scan_id}`, {
-      state: {
-        feedback: data.feedback,
-      },
-    });
+// Handle validation responses (blur, invalid image, etc.)
+if (!response.ok || !data.scan_id) {
+  alert(data.message || data.detail || "Unable to process this image.");
+  return;
+}
+
+// Navigate only when a report was successfully created
+navigate(`/results/${data.scan_id}`, {
+  state: {
+    feedback: data.feedback,
+  },
+});
 
   } catch (error) {
     alert("Error connecting to backend.");

@@ -17,8 +17,8 @@ export default function ReportsPage() {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
   const [reports, setReports] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
+  
+  
   useEffect(() => {
   const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
     if (!currentUser?.email) {
@@ -267,3 +267,7 @@ const filtered = reports.filter((r) => {
     </div>
   );
 }
+function setLoading(arg0: boolean) {
+  throw new Error("Function not implemented.");
+}
+
